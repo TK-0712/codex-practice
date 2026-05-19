@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI勉強会のお知らせ</title>
+  <style>
+    :root {
+      --bg-1: #f5f8ff;
+      --bg-2: #eef7ff;
+      --card: rgba(255, 255, 255, 0.82);
+      --text-main: #1f2a44;
+      --text-sub: #54627a;
+      --accent: #5b7cfa;
+      --accent-2: #52d3c6;
+      --shadow: 0 24px 60px rgba(37, 74, 145, 0.16);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(91, 124, 250, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(82, 211, 198, 0.2), transparent 40%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding: 32px 16px;
+    }
+
+    .event-card {
+      width: min(940px, 100%);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .hero {
+      position: relative;
+      height: clamp(300px, 48vh, 460px);
+      background-image:
+        linear-gradient(120deg, rgba(13, 25, 63, 0.34), rgba(24, 43, 89, 0.2)),
+        url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 19, 45, 0.36), transparent 55%);
+      z-index: -1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f3f7ff;
+      background: rgba(14, 29, 69, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 10px 14px;
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-tag::before {
+      content: "✨";
+      font-size: 0.95rem;
+    }
+
+    .details {
+      padding: clamp(24px, 4vw, 36px);
+      display: grid;
+      gap: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+    }
+
+    .item {
+      display: grid;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid rgba(91, 124, 250, 0.16);
+      box-shadow: 0 10px 30px rgba(70, 92, 150, 0.08);
+    }
+
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+    }
+
+    .value {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .item--title .value {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    }
+
+    .muted {
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      .hero {
+        padding: 18px;
+      }
+
+      .hero-tag {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="event-card" role="main" aria-label="AI勉強会の告知ページ">
+    <section class="hero" aria-label="AI勉強会イメージ画像">
+      <span class="hero-tag">社内イベントのお知らせ</span>
+    </section>
+
+    <section class="details" aria-label="開催情報">
+      <article class="item item--title">
+        <span class="label">Title</span>
+        <h1 class="value">みんなで学ぶ生成AI活用勉強会</h1>
+        <span class="muted">業務に活かせるAI活用アイデアをシェアしましょう。</span>
+      </article>
+
+      <article class="item">
+        <span class="label">Date & Time</span>
+        <p class="value">2026年6月18日（木） 18:30〜20:00</p>
+      </article>
+
+      <article class="item">
+        <span class="label">Location</span>
+        <p class="value">本社 8F コラボレーションラウンジ + Zoom配信</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
